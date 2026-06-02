@@ -1,0 +1,240 @@
+/* ── Container ───────────────────────────────────────────────── */
+.metamask-connect-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 0;
+}
+
+/* ── Shared card shell ────────────────────────────────────────── */
+.mm-connect-card,
+.mm-connected-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  background: #fff;
+  border-radius: 1.2rem;
+  box-shadow: 0 6px 30px 0 rgba(108, 71, 255, 0.10);
+  padding: 2.2rem 2.8rem;
+  min-width: 300px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ── Connect card ─────────────────────────────────────────────── */
+.mm-card-icon svg {
+  width: 52px;
+  height: 52px;
+}
+
+.mm-card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.mm-card-desc {
+  margin: 0;
+  color: #666;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+/* ── Connect button ───────────────────────────────────────────── */
+.metamask-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #f6851b 0%, #e2761b 100%);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  width: 100%;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 14px rgba(246, 133, 27, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.metamask-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(246, 133, 27, 0.45);
+}
+
+.metamask-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.metamask-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Loading spinner inside button */
+.mm-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: mm-spin 0.7s linear infinite;
+}
+
+@keyframes mm-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Not-detected section ─────────────────────────────────────── */
+.mm-not-detected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.mm-warning-badge {
+  background: #fff4e5;
+  color: #b45309;
+  border: 1.5px solid #fcd34d;
+  border-radius: 8px;
+  padding: 0.45rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.97rem;
+}
+
+.mm-install-hint {
+  margin: 0;
+  color: #555;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.mm-install-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #f6851b 0%, #e2761b 100%);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.65rem 1.6rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.97rem;
+  box-shadow: 0 3px 12px rgba(246, 133, 27, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mm-install-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(246, 133, 27, 0.4);
+}
+
+.mm-retry-btn {
+  background: none;
+  border: 1.5px solid #c4b5fd;
+  color: #6c47ff;
+  font-weight: 600;
+  padding: 0.5rem 1.3rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.93rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mm-retry-btn:hover {
+  background: #ede9fe;
+  color: #5b3fd8;
+}
+
+/* ── Error box ────────────────────────────────────────────────── */
+.mm-error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  color: #b91c1c;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mm-error-icon {
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+/* ── Connected card ───────────────────────────────────────────── */
+.mm-connected-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mm-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  animation: mm-pulse 2s ease-in-out infinite;
+}
+
+@keyframes mm-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+  50%       { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.08); }
+}
+
+.mm-connected-label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #16a34a;
+}
+
+.mm-account-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #f5f3ff;
+  border: 1.5px solid #ddd6fe;
+  border-radius: 10px;
+  padding: 0.55rem 1.1rem;
+}
+
+.mm-account-address {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #4c1d95;
+  letter-spacing: 0.04em;
+}
+
+.mm-disconnect-btn {
+  background: none;
+  border: 1.5px solid #e5e7eb;
+  color: #6b7280;
+  font-weight: 600;
+  padding: 0.45rem 1.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.mm-disconnect-btn:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
